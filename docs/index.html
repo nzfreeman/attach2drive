@@ -3,335 +3,462 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Attach2Gdrive User Guide</title>
-  <meta name="description" content="Attach2Gdrive helps you search Gmail attachments and save them to Google Drive.">
+  <meta name="description" content="Attach2Gdrive - Search Gmail attachments and save to Google Drive with ease">
+  <title>Attach2Gdrive - Gmail Add-on & Web App</title>
   <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     :root {
+      --primary: #155eef;
+      --primary-dark: #0b3b91;
+      --secondary: #667085;
       --bg: #f5f7fb;
       --surface: #ffffff;
-      --ink: #172033;
+      --text: #172033;
       --muted: #667085;
-      --line: #d9e1ea;
-      --brand: #155eef;
-      --brand-dark: #0b3b91;
-      --ok: #17803d;
-      --shadow: 0 16px 42px rgba(23, 32, 51, .12);
+      --accent: #17803d;
+      --shadow: 0 16px 42px rgba(23, 32, 51, 0.12);
+      --shadow-sm: 0 8px 24px rgba(23, 32, 51, 0.08);
     }
-
-    * { box-sizing: border-box; }
 
     body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--bg);
-      font: 16px/1.6 Inter, "Google Sans", Roboto, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #ffffff 0%, #f5f7fb 100%);
+      line-height: 1.6;
     }
 
-    header {
-      background: #0f172a;
-      color: #fff;
-    }
-
-    .wrap {
-      width: min(1120px, calc(100% - 40px));
+    .container {
+      max-width: 1200px;
       margin: 0 auto;
+      padding: 0 20px;
     }
 
-    .hero {
-      display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      gap: 36px;
-      align-items: center;
-      min-height: 520px;
-      padding: 54px 0 42px;
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1a2847 100%);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
     }
 
-    .brand {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      margin-bottom: 28px;
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(21, 94, 239, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    header .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo {
+      display: inline-block;
+      margin-bottom: 30px;
+      font-size: 48px;
       font-weight: 800;
-      letter-spacing: 0;
-    }
-
-    .brand img {
-      width: 52px;
-      height: 52px;
-      border-radius: 10px;
-      background: #fff;
+      background: linear-gradient(135deg, #155eef, #0b3b91);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     h1 {
-      margin: 0 0 18px;
-      font-size: clamp(38px, 5vw, 64px);
-      line-height: 1.02;
-      letter-spacing: 0;
+      font-size: clamp(36px, 8vw, 64px);
+      margin-bottom: 20px;
+      font-weight: 800;
+      letter-spacing: -1px;
     }
 
-    h2 {
-      margin: 0 0 14px;
-      font-size: 28px;
-      line-height: 1.2;
-      letter-spacing: 0;
-    }
-
-    h3 {
-      margin: 0 0 8px;
+    .subtitle {
       font-size: 20px;
-      letter-spacing: 0;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 40px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
-    p { margin: 0 0 16px; }
-
-    .lead {
-      max-width: 640px;
-      color: #dbe5f5;
-      font-size: 19px;
-    }
-
-    .actions {
+    .cta-buttons {
       display: flex;
+      gap: 16px;
+      justify-content: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 26px;
     }
 
-    .button {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 10px 16px;
-      color: #fff;
-      background: var(--brand);
-      border-radius: 7px;
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    .button.secondary {
-      color: #dbe5f5;
-      background: rgba(255,255,255,.12);
-      border: 1px solid rgba(255,255,255,.24);
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      padding: 18px 0 0;
-    }
-
-    nav a {
-      color: #dbe5f5;
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    .hero-shot {
-      width: 100%;
-      border: 1px solid rgba(255,255,255,.16);
+    .btn {
+      padding: 14px 32px;
+      border: none;
       border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #155eef;
+      color: white;
       box-shadow: var(--shadow);
     }
 
-    main {
-      padding: 44px 0 70px;
+    .btn-primary:hover {
+      background: #0b3b91;
+      transform: translateY(-2px);
+      box-shadow: 0 24px 48px rgba(21, 94, 239, 0.3);
     }
 
-    section {
-      margin-bottom: 44px;
+    .btn-secondary {
+      background: white;
+      color: var(--primary);
+      border: 2px solid #155eef;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+    .btn-secondary:hover {
+      background: #f5f7fb;
+      transform: translateY(-2px);
     }
 
-    .tile, .step, .note {
+    /* Features Section */
+    .features {
+      padding: 80px 20px;
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      box-shadow: 0 8px 24px rgba(23, 32, 51, .06);
     }
 
-    .tile {
-      padding: 20px;
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
     }
 
-    .tile strong {
-      color: var(--brand-dark);
+    .section-title h2 {
+      font-size: 42px;
+      margin-bottom: 16px;
+    }
+
+    .section-title p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      margin-bottom: 60px;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* How It Works */
+    .how-it-works {
+      padding: 80px 20px;
+      background: var(--bg);
     }
 
     .steps {
       display: grid;
-      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
     }
 
     .step {
-      display: grid;
-      grid-template-columns: 320px 1fr;
-      gap: 22px;
-      padding: 18px;
-      align-items: start;
+      text-align: center;
     }
 
-    .step img {
-      width: 100%;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: #fff;
-    }
-
-    .kicker {
-      color: var(--brand);
-      font-size: 13px;
+    .step-number {
+      width: 60px;
+      height: 60px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
       font-weight: 800;
-      text-transform: uppercase;
+      margin: 0 auto 20px;
     }
 
-    .note {
-      padding: 20px;
-      border-left: 4px solid var(--ok);
+    .step h3 {
+      margin-bottom: 12px;
     }
 
-    footer {
-      padding: 28px 0;
+    .step p {
       color: var(--muted);
-      background: #fff;
-      border-top: 1px solid var(--line);
     }
 
-    code {
-      padding: 2px 5px;
-      background: #edf2f7;
-      border-radius: 4px;
-      font-size: .94em;
+    /* Documentation */
+    .docs {
+      padding: 80px 20px;
+      background: var(--surface);
     }
 
-    @media (max-width: 860px) {
-      .hero, .step, .grid {
-        grid-template-columns: 1fr;
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .doc-link {
+      background: var(--bg);
+      padding: 32px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.3s ease;
+      border-left: 4px solid var(--primary);
+    }
+
+    .doc-link:hover {
+      background: white;
+      box-shadow: var(--shadow-sm);
+      transform: translateX(8px);
+    }
+
+    .doc-link h3 {
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+
+    .doc-link p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .doc-link span {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--text);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      margin: 0 12px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        padding: 60px 20px;
       }
 
-      .hero {
-        min-height: auto;
+      h1 {
+        font-size: 32px;
+      }
+
+      .subtitle {
+        font-size: 16px;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn {
+        width: 100%;
+        max-width: 300px;
+      }
+
+      .section-title h2 {
+        font-size: 28px;
       }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="wrap">
-      <nav aria-label="Main navigation">
-        <a href="#guide">Guide</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms-and-conditions.html">Terms and Conditions</a>
-      </nav>
-    </div>
-    <div class="wrap hero">
-      <div>
-        <div class="brand">
-          <img src="assets/attach2gdrive.png" alt="Attach2Gdrive logo">
-          <span>Attach2Gdrive</span>
-        </div>
-        <h1>Save Gmail attachments to Google Drive without the manual sorting.</h1>
-        <p class="lead">Search invoices, receipts, statements, and other Gmail attachments, then copy them into the right Drive folder. Create rules so future matching attachments are saved automatically.</p>
-        <div class="actions">
-          <a class="button" href="#guide">Read the guide</a>
-          <a class="button secondary" href="https://www.attach2gdrive.com">Open Attach2Gdrive</a>
-        </div>
+    <div class="container">
+      <div class="logo">🔗</div>
+      <h1>Attach2Gdrive</h1>
+      <p class="subtitle">Search Gmail attachments and save them to Google Drive instantly</p>
+      <div class="cta-buttons">
+        <a href="https://workspace.google.com/marketplace" class="btn btn-primary">Install from Google Workspace</a>
+        <a href="#guides" class="btn btn-secondary">View Documentation</a>
       </div>
-      <img class="hero-shot" src="guide-assets/rendered-02-search-invoice.png" alt="Attach2Gdrive search example">
     </div>
   </header>
 
-  <main class="wrap">
-    <section>
-      <h2>What You Can Do</h2>
-      <div class="grid">
-        <div class="tile">
-          <h3>Search Gmail</h3>
-          <p>Find attachments by sender, subject, words in the email, date range, and extension. Example keyword: <strong>Invoice</strong>.</p>
+  <section class="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>Powerful Features</h2>
+        <p>Designed to make managing Gmail attachments effortless</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3>Smart Search</h3>
+          <p>Search Gmail attachments by filename, sender, date, and more. Find exactly what you need in seconds.</p>
         </div>
-        <div class="tile">
-          <h3>Save to Drive</h3>
-          <p>Choose a Drive folder or create a new one. Attach2Gdrive saves only to folders the signed-in account can write to.</p>
+
+        <div class="feature-card">
+          <div class="feature-icon">💾</div>
+          <h3>One-Click Save</h3>
+          <p>Select files and save them directly to Google Drive. No more downloading and uploading.</p>
         </div>
-        <div class="tile">
-          <h3>Auto-save Rules</h3>
-          <p>Create rules from a search or from an opened Gmail message so matching future attachments are saved automatically.</p>
+
+        <div class="feature-card">
+          <div class="feature-icon">⚙️</div>
+          <h3>Auto-Save Rules</h3>
+          <p>Create rules to automatically save matching attachments. Set it once and let it work for you.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔐</div>
+          <h3>Secure & Private</h3>
+          <p>Your data stays with you. We only access what you authorize through Google's secure OAuth.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Web & Add-on</h3>
+          <p>Use the Gmail Add-on directly in Gmail, or the web app for quick access anytime.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🚀</div>
+          <h3>Always Updated</h3>
+          <p>Regular updates with new features and improvements. Part of Google Workspace ecosystem.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="guide">
-      <h2>How to Use Attach2Gdrive</h2>
+  <section class="how-it-works">
+    <div class="container">
+      <div class="section-title">
+        <h2>How It Works</h2>
+        <p>Simple steps to get started</p>
+      </div>
+
       <div class="steps">
-        <article class="step">
-          <img src="guide-assets/rendered-01-open-addon.png" alt="Open the Attach2Gdrive add-on in Gmail">
-          <div>
-            <div class="kicker">Step 1</div>
-            <h3>Open the Gmail Add-on</h3>
-            <p>In Gmail, open Attach2Gdrive from the side panel. You can save attachments from the current message or use the bulk search screen.</p>
-          </div>
-        </article>
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Install</h3>
+          <p>Add Attach2Gdrive to your Google Workspace from the Marketplace</p>
+        </div>
 
-        <article class="step">
-          <img src="guide-assets/rendered-02-search-invoice.png" alt="Search Gmail attachments using Invoice">
-          <div>
-            <div class="kicker">Step 2</div>
-            <h3>Search for Attachments</h3>
-            <p>Use search conditions such as sender, subject, included words, date range, and extension. For invoice workflows, enter <code>Invoice</code> in the relevant search field.</p>
-          </div>
-        </article>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Authorize</h3>
+          <p>Grant permissions to access Gmail and Google Drive</p>
+        </div>
 
-        <article class="step">
-          <img src="guide-assets/rendered-03-select-files.png" alt="Select matching attachment files">
-          <div>
-            <div class="kicker">Step 3</div>
-            <h3>Select Files to Save</h3>
-            <p>Review the matched attachments and select the files you want to copy to Google Drive.</p>
-          </div>
-        </article>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Search</h3>
+          <p>Enter your search criteria to find attachments</p>
+        </div>
 
-        <article class="step">
-          <img src="guide-assets/rendered-04-destination.png" alt="Choose a Google Drive destination folder">
-          <div>
-            <div class="kicker">Step 4</div>
-            <h3>Choose the Destination</h3>
-            <p>Select an existing Drive folder or create a new folder. If multiple Google accounts are signed in, check the displayed email account before saving.</p>
-          </div>
-        </article>
-
-        <article class="step">
-          <img src="guide-assets/rendered-05-auto-rule.png" alt="Create auto-save rules">
-          <div>
-            <div class="kicker">Step 5</div>
-            <h3>Create an Auto-save Rule</h3>
-            <p>Use Rules to automatically save future attachments from the same sender, subject, words, filename keyword, and file extensions.</p>
-          </div>
-        </article>
+        <div class="step">
+          <div class="step-number">4</div>
+          <h3>Save</h3>
+          <p>Select files and save to your Drive folder</p>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section>
-      <div class="note">
-        <h2>Plans</h2>
-        <p><strong>Free:</strong> manual Search & Copy, PDF-only search, 3-month search window, monthly save limit, limited rules.</p>
-        <p><strong>Pro:</strong> longer search window, more file types, unlimited rules, automatic execution, rename options, and Drive link shortcut handling.</p>
+  <section class="docs" id="guides">
+    <div class="container">
+      <div class="section-title">
+        <h2>Documentation & Guides</h2>
+        <p>Learn how to use Attach2Gdrive with detailed guides and information</p>
       </div>
-    </section>
-  </main>
+
+      <div class="docs-grid">
+        <a href="guide-en.html" class="doc-link">
+          <h3>📖 English User Guide</h3>
+          <p>Complete step-by-step guide with screenshots for Gmail Add-on usage</p>
+          <span>→ View Guide</span>
+        </a>
+
+        <a href="guide-ko.html" class="doc-link">
+          <h3>📖 한글 사용설명서</h3>
+          <p>Gmail Add-on 사용 방법을 상세한 스크린샷과 함께 설명합니다</p>
+          <span>→ 가이드 보기</span>
+        </a>
+
+        <a href="privacy-policy.html" class="doc-link">
+          <h3>🔒 Privacy Policy</h3>
+          <p>Learn how we protect your data and privacy</p>
+          <span>→ Read Policy</span>
+        </a>
+
+        <a href="terms-and-conditions.html" class="doc-link">
+          <h3>⚖️ Terms & Conditions</h3>
+          <p>Review the terms of service for using Attach2Gdrive</p>
+          <span>→ Read Terms</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
   <footer>
-    <div class="wrap">
-      Attach2Gdrive · Gmail attachments to Google Drive ·
-      <a href="privacy-policy.html">Privacy Policy</a> ·
-      <a href="terms-and-conditions.html">Terms and Conditions</a>
+    <div class="container">
+      <p>&copy; 2026 Attach2Gdrive. All rights reserved.</p>
+      <div>
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="terms-and-conditions.html">Terms</a>
+        <a href="https://github.com/nzfreeman/attach2drive">GitHub</a>
+      </div>
     </div>
   </footer>
 </body>
 </html>
-
