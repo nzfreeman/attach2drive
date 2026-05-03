@@ -1,0 +1,9 @@
+.env
+.clasp.json
+**/.clasp.json
+.claude/
+.vscode/
+node_modules/
+.DS_Store
+*.log
+

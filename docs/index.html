@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attach2Gdrive User Guide</title>
+  <meta name="description" content="Attach2Gdrive helps you search Gmail attachments and save them to Google Drive.">
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --ink: #172033;
+      --muted: #667085;
+      --line: #d9e1ea;
+      --brand: #155eef;
+      --brand-dark: #0b3b91;
+      --ok: #17803d;
+      --shadow: 0 16px 42px rgba(23, 32, 51, .12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font: 16px/1.6 Inter, "Google Sans", Roboto, Arial, sans-serif;
+    }
+
+    header {
+      background: #0f172a;
+      color: #fff;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 36px;
+      align-items: center;
+      min-height: 520px;
+      padding: 54px 0 42px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 28px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    p { margin: 0 0 16px; }
+
+    .lead {
+      max-width: 640px;
+      color: #dbe5f5;
+      font-size: 19px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      color: #fff;
+      background: var(--brand);
+      border-radius: 7px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .button.secondary {
+      color: #dbe5f5;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.24);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 18px 0 0;
+    }
+
+    nav a {
+      color: #dbe5f5;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .hero-shot {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    main {
+      padding: 44px 0 70px;
+    }
+
+    section {
+      margin-bottom: 44px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .tile, .step, .note {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(23, 32, 51, .06);
+    }
+
+    .tile {
+      padding: 20px;
+    }
+
+    .tile strong {
+      color: var(--brand-dark);
+    }
+
+    .steps {
+      display: grid;
+      gap: 22px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 22px;
+      padding: 18px;
+      align-items: start;
+    }
+
+    .step img {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .kicker {
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .note {
+      padding: 20px;
+      border-left: 4px solid var(--ok);
+    }
+
+    footer {
+      padding: 28px 0;
+      color: var(--muted);
+      background: #fff;
+      border-top: 1px solid var(--line);
+    }
+
+    code {
+      padding: 2px 5px;
+      background: #edf2f7;
+      border-radius: 4px;
+      font-size: .94em;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .step, .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a href="#guide">Guide</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-and-conditions.html">Terms and Conditions</a>
+      </nav>
+    </div>
+    <div class="wrap hero">
+      <div>
+        <div class="brand">
+          <img src="assets/attach2gdrive.png" alt="Attach2Gdrive logo">
+          <span>Attach2Gdrive</span>
+        </div>
+        <h1>Save Gmail attachments to Google Drive without the manual sorting.</h1>
+        <p class="lead">Search invoices, receipts, statements, and other Gmail attachments, then copy them into the right Drive folder. Create rules so future matching attachments are saved automatically.</p>
+        <div class="actions">
+          <a class="button" href="#guide">Read the guide</a>
+          <a class="button secondary" href="https://www.attach2gdrive.com">Open Attach2Gdrive</a>
+        </div>
+      </div>
+      <img class="hero-shot" src="guide-assets/rendered-02-search-invoice.png" alt="Attach2Gdrive search example">
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>What You Can Do</h2>
+      <div class="grid">
+        <div class="tile">
+          <h3>Search Gmail</h3>
+          <p>Find attachments by sender, subject, words in the email, date range, and extension. Example keyword: <strong>Invoice</strong>.</p>
+        </div>
+        <div class="tile">
+          <h3>Save to Drive</h3>
+          <p>Choose a Drive folder or create a new one. Attach2Gdrive saves only to folders the signed-in account can write to.</p>
+        </div>
+        <div class="tile">
+          <h3>Auto-save Rules</h3>
+          <p>Create rules from a search or from an opened Gmail message so matching future attachments are saved automatically.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide">
+      <h2>How to Use Attach2Gdrive</h2>
+      <div class="steps">
+        <article class="step">
+          <img src="guide-assets/rendered-01-open-addon.png" alt="Open the Attach2Gdrive add-on in Gmail">
+          <div>
+            <div class="kicker">Step 1</div>
+            <h3>Open the Gmail Add-on</h3>
+            <p>In Gmail, open Attach2Gdrive from the side panel. You can save attachments from the current message or use the bulk search screen.</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <img src="guide-assets/rendered-02-search-invoice.png" alt="Search Gmail attachments using Invoice">
+          <div>
+            <div class="kicker">Step 2</div>
+            <h3>Search for Attachments</h3>
+            <p>Use search conditions such as sender, subject, included words, date range, and extension. For invoice workflows, enter <code>Invoice</code> in the relevant search field.</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <img src="guide-assets/rendered-03-select-files.png" alt="Select matching attachment files">
+          <div>
+            <div class="kicker">Step 3</div>
+            <h3>Select Files to Save</h3>
+            <p>Review the matched attachments and select the files you want to copy to Google Drive.</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <img src="guide-assets/rendered-04-destination.png" alt="Choose a Google Drive destination folder">
+          <div>
+            <div class="kicker">Step 4</div>
+            <h3>Choose the Destination</h3>
+            <p>Select an existing Drive folder or create a new folder. If multiple Google accounts are signed in, check the displayed email account before saving.</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <img src="guide-assets/rendered-05-auto-rule.png" alt="Create auto-save rules">
+          <div>
+            <div class="kicker">Step 5</div>
+            <h3>Create an Auto-save Rule</h3>
+            <p>Use Rules to automatically save future attachments from the same sender, subject, words, filename keyword, and file extensions.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="note">
+        <h2>Plans</h2>
+        <p><strong>Free:</strong> manual Search & Copy, PDF-only search, 3-month search window, monthly save limit, limited rules.</p>
+        <p><strong>Pro:</strong> longer search window, more file types, unlimited rules, automatic execution, rename options, and Drive link shortcut handling.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Attach2Gdrive · Gmail attachments to Google Drive ·
+      <a href="privacy-policy.html">Privacy Policy</a> ·
+      <a href="terms-and-conditions.html">Terms and Conditions</a>
+    </div>
+  </footer>
+</body>
+</html>
+
